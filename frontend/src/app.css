@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-surface;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-anaconda-green;
+  }
+
+  .light ::-webkit-scrollbar-track {
+    @apply bg-light-surface;
+  }
+
+  .light ::-webkit-scrollbar-thumb {
+    @apply bg-light-border;
+  }
+
+  /* Ensure text is readable in light mode */
+  .light {
+    color: #1A1A1A;
+  }
+
+  .light .text-dark-text {
+    @apply text-light-text;
+  }
+
+  .light h1, .light h2, .light h3, .light h4, .light h5, .light h6 {
+    @apply text-light-text;
+  }
+
+  .light p, .light span, .light label {
+    color: inherit;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-md font-medium transition-colors duration-150;
+  }
+
+  .btn-primary {
+    @apply bg-anaconda-green text-white hover:bg-anaconda-green-dark;
+  }
+
+  .btn-secondary {
+    @apply bg-dark-surface text-dark-text border border-dark-border hover:border-anaconda-green;
+  }
+
+  .light .btn-secondary {
+    @apply bg-light-surface text-light-text border-light-border;
+  }
+
+  .card {
+    @apply bg-dark-surface border border-dark-border rounded-lg;
+  }
+
+  .light .card {
+    @apply bg-light-surface border-light-border;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "daeshboard",
+  "version": "1.0.0",
+  "description": "dAEshboard - Analytics Engineer workflow management dashboard",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "npm run build:backend && npm run build:frontend",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "setup": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "check": "echo '=== Checking prerequisites ===' && node -v && npm -v && echo '' && echo 'Jira:' && jira me 2>/dev/null || echo 'Not configured' && echo '' && echo 'GitHub:' && gh auth status 2>/dev/null || echo 'Not configured' && echo '' && echo 'tmux:' && tmux -V",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
